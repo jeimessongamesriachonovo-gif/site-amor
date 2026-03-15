@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para Tabita ??</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+}
+
+.container{
+margin-top:50px;
+background:white;
+padding:30px;
+border-radius:20px;
+width:80%;
+max-width:500px;
+margin-left:auto;
+margin-right:auto;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#ff3366;
+}
+
+p{
+font-size:18px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:20px;
+background:#ff3366;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#ff0044;
+}
+
+img{
+width:120px;
+height:120px;
+border-radius:15px;
+object-fit:cover;
+margin:5px;
+}
+
+.heart{
+position:absolute;
+top:-10px;
+color:red;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Para você Tabita ??</h1>
+
+<p id="texto">
+Tabita, fiz esse pequeno site só pra dizer que você é muito especial pra mim.
+</p>
+
+<div>
+
+<!-- COLOQUE SUAS FOTOS AQUI -->
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+
+</div>
+
+<button onclick="amor()">Clique se me ama ??</button>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+function amor(){
+document.getElementById("texto").innerHTML =
+"Tabita ??<br><br>Eu gosto muito de você.<br><br>Você deixa meus dias mais felizes.";
+}
+
+function coracao(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="??";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000)
+
+}
+
+setInterval(coracao,400)
+
+</script>
+
+</body>
+</html>
